@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroCompress | Applied Physics</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09232a;color:#f4f9f5;font:clamp(16px,1.8vw,3.25vh)/1.4 'Segoe UI',sans-serif}
+header,footer{display:flex;align-items:center;gap:1em;padding:1.6vh 5vw;background:#09232a;position:sticky;z-index:1}
+header{top:0;border-bottom:1px solid #345059}footer{bottom:0;border-top:1px solid #345059}
+header b,small{font:700 .76em Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:#8ce9ca}
+a{margin-left:auto;color:#fff;text-decoration:underline;text-underline-offset:.25em}
+button{color:inherit;background:#183c44;padding:.4em .9em;border:none;font:inherit;cursor:pointer;border-radius:.4em}
+button:disabled{opacity:.35}button:hover:enabled{background:#205761}
+progress{flex:1;min-width:3em;height:.45em;accent-color:#89efca}
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1;display:grid}
+section{display:none;padding:3vh 6vw;align-content:center;gap:1em}
+section.active{display:grid}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.04em;line-height:1.05}h1{font-size:3.75em}h2{font-size:2.3em}
+p{color:#cee0e1}strong,h3{color:#ffcc77}h3{margin-bottom:.4em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+article{padding:1.1em;background:#12353d;border-radius:.65em}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:2em}
+svg{width:22vw;max-height:43vh;background:#103841;border-radius:6%}
+.row{display:grid;grid-template-columns:42% 28% 30%;align-items:center;font-size:.8em;padding:.18em 0;border-bottom:1px solid #30545b}
+.row span:last-child{text-align:right}.bar{height:.55em;background:#83e7c6;border-radius:.15em}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{flex-wrap:wrap}h1{font-size:2.5em}header,footer{font-size:.8em}}
+@page{size:landscape;margin:0}
+@media print{body,main{display:block;print-color-adjust:exact}header,footer{display:none}section{display:grid;height:99vh;break-after:page;font-size:1.8vw}}
+</style>
+<header><b>NeuroCompress &nbsp; / &nbsp; Applied Physics</b><a href="../index.html" target="_blank">Open lab ↗</a></header>
+<main>
+<section class="active">
+<small>Neural network compression</small>
+<div class="hero"><h1>How small can<br>we make a<br><strong>neural network?</strong></h1><div id="digit"></div></div>
+<p>We measured the cost of saving space in bytes, time and prediction accuracy.</p>
+<p>Muhammad Haris · Abdul Rehman · Muaaz Faisal</p>
+</section>
+<section>
+<small>Experimental design</small><h2>Two models, one recognition task</h2>
+<p>Each network reads 64 brightness values from an 8 × 8 handwritten digit and predicts a class from 0 to 9.</p>
+<div class="grid" id="models"></div>
+<p>We used the same held-out examples for each version of the models. The original 32-bit weights provide the baseline.</p>
+</section>
+<section>
+<small>Physics of information</small><h2>Where can we save bits?</h2>
+<div class="grid">
+<article><h3>Lossless coding</h3><p>Repeated byte patterns can be encoded more compactly. We decompress the file and compare every byte with the original.</p></article>
+<article><h3>Reduced precision</h3><p>FP16 stores 16 bits per value. INT8 uses 8 bits plus scale information. Rounding changes the weights and can change predictions.</p></article>
+</div>
+<p><strong>Magnitude pruning</strong> sets small weights to zero. Dense storage keeps those slots, but repeated zeros can be compressed.</p>
+</section>
+<section>
+<small>Measurements</small><h2>What counts as a good result?</h2>
+<div class="grid">
+<article><h3>Compression ratio</h3>Original bytes ÷ stored bytes</article>
+<article><h3>Accuracy</h3>100 × correct predictions ÷ test cases</article>
+<article><h3>Accuracy drop</h3>Baseline accuracy − new accuracy, in percentage points</article>
+<article><h3>Processing time</h3>Milliseconds to encode and decode the weights on the test computer</article>
+</div>
+<p>For example, cutting a file from 40 KB to 10 KB gives a 4× ratio and saves 75% of its storage.</p>
+</section>
+<section>
+<small>Experimental results</small><h2>Storage and test accuracy</h2>
+<div class="grid" id="charts"></div>
+<p>Each bar shows the fraction of original bytes retained. The percentage on the right is classification accuracy.</p>
+</section>
+<section>
+<small>Findings</small><h2>Which version would we keep?</h2>
+<div class="grid" id="summary"></div>
+<p>These results describe two small digit classifiers and one test split. Larger networks and different hardware may behave differently.</p>
+</section>
+<section>
+<small>Live demonstration</small><h2>Can the model still read the digit?</h2>
+<p>Compare an original prediction with INT8, then try heavier pruning. Check the aggregate test accuracy to see whether the example represents the full test set.</p>
+<div><a href="../index.html" target="_blank">Open the offline comparison lab ↗</a></div>
+<p>Questions?</p>
+</section>
+</main>
+<footer><button id="prev">← Back</button><progress></progress><span id="count" aria-live="polite"></span><button id="next">Next →</button></footer>
+<script src="../results/data.js"></script>
+<script>
+const $=id=>document.getElementById(id),slides=[...document.querySelectorAll('section')];
+let i=0;
+function show(n){
+ i=Math.max(0,Math.min(n,slides.length-1));
+ slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+ $('count').textContent=(i+1)+' / '+slides.length;
+ document.querySelector('progress').value=(i+1)/slides.length;
+ $('prev').disabled=i===0;$('next').disabled=i===slides.length-1;window.scrollTo(0,0);
+}
+$('next').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);
+document.onkeydown=e=>{
+ if(e.key==='ArrowRight')show(i+1);
+ if(e.key==='ArrowLeft')show(i-1);
+ if(e.key==='Home')show(0);
+ if(e.key==='End')show(slides.length-1);
+};
+show(0);
+if(!window.LAB) $('models').textContent='Missing benchmark data. Keep the results folder next to presentation.';
+else{
+ const sample=LAB.models[0].samples[0];
+ $('digit').innerHTML='<svg role="img" aria-label="Handwritten '+sample.label+'" viewBox="0 0 80 80">'+sample.pixels.map((p,k)=>'<rect x="'+k%8*10+'" y="'+Math.floor(k/8)*10+'" width="9" height="9" rx="1" fill="#8ce9ca" opacity="'+p/16+'"/>').join('')+'</svg>';
+ for(const m of LAB.models){
+  const b=m.rows[0],pct=r=>Number(r.accuracy).toFixed(2)+'%';
+  $('models').innerHTML+='<article><h3>'+m.name+'</h3>'+m.architecture+'<p>'+m.params.toLocaleString()+' parameters · '+b.bytes.toLocaleString()+' bytes</p>Baseline accuracy '+pct(b)+'</article>';
+  $('charts').innerHTML+='<article><h3>'+m.name+'</h3>'+m.rows.map(r=>'<div class="row"><span>'+r.method+'</span><span class="bar" style="width:'+100*r.bytes/b.bytes+'%"></span><span>'+pct(r)+'</span></div>').join('')+'</article>';
+  const sorted=[...m.rows].sort((a,c)=>a.bytes-c.bytes),small=sorted[0],match=sorted.find(r=>r.accuracy>=b.accuracy);
+  $('summary').innerHTML+='<article><h3>'+m.name+'</h3><p>Original · '+b.bytes.toLocaleString()+' bytes · '+pct(b)+'</p><br><p>Smallest file matching or exceeding baseline accuracy</p>'+match.method+' · '+match.bytes.toLocaleString()+' bytes · '+pct(match)+'<br><strong>'+(b.bytes/match.bytes).toFixed(2)+'× compression · '+(100-100*match.bytes/b.bytes).toFixed(1)+'% saved</strong></article>';
+ }
+}
+</script></html>

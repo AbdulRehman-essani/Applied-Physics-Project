@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroCompress | Applied Physics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="wrap nav">
+    <div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006957"/><path d="M7 9l9 5 9-5M7 23l9-5 9 5" stroke="#bfffe0" stroke-width="3" fill="none"/></svg>NeuroCompress</div>
+    <span class="navtag">Applied Physics</span>
+    <button id="export" disabled><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Export CSV</button>
+  </div></header>
+  <main class="wrap">
+    <p id="error" role="alert">No results loaded. Check that results/data.js is present alongside the dashboard.</p>
+    <div id="lab" hidden>
+      <section class="intro">
+        <div><small class="eyebrow">Experiment 01 &nbsp; / &nbsp; Handwritten digits</small>
+        <h1>Model compression lab</h1>
+        <p>How much smaller can a neural network get before it makes more mistakes?</p></div>
+        <div class="controls">
+          <label>Network<select id="model"></select></label>
+          <label>Method<select id="method"></select></label>
+        </div>
+      </section>
+      <div id="meta"></div>
+      <section id="stats" aria-live="polite"></section>
+      <div class="grid">
+        <section class="card">
+          <div class="row"><h2>Method comparison</h2><div id="tabs"><button aria-pressed="true">Size</button><button aria-pressed="false">Accuracy</button></div></div>
+          <p id="hint"></p>
+          <div id="chart"></div>
+        </section>
+        <section class="card preview">
+          <div class="row"><h2>Prediction check</h2><span id="count"></span></div>
+          <p>Saved predictions on held-out digits</p>
+          <div class="stage"><button id="prev" aria-label="Previous sample">←</button><canvas id="digit" width="8" height="8"></canvas><button id="next" aria-label="Next sample">→</button></div>
+          <div id="pred" aria-live="polite"></div>
+          <div id="note"></div>
+        </section>
+      </div>
+      <section class="card table-card">
+        <h2>Benchmark results</h2>
+        <p>All methods use the same test split. Select a row to explore its predictions.</p>
+        <div class="scroll"><table><thead><tr><th>Method</th><th>Bytes</th><th>Ratio</th><th>Accuracy</th><th>Encode (ms)</th><th>Decode (ms)</th><th>Exact recovery</th></tr></thead><tbody id="table"></tbody></table></div>
+      </section>
+      <footer>Compression ratio = original bytes ÷ stored bytes. Accuracy change is measured in percentage points (pp). Timings are machine-specific. This offline viewer uses saved experimental results.</footer>
+    </div>
+  </main>
+  <script src="results/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
