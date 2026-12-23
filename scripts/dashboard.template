@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroCompress | Applied Physics</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="live.css">
+</head>
+<body>
+  <header><div class="wrap nav">
+    <div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006957"/><path d="M7 9l9 5 9-5M7 23l9-5 9 5" stroke="#bfffe0" stroke-width="3" fill="none"/></svg>NeuroCompress</div>
+    <span class="navtag">Applied Physics</span>
+    <button id="export" disabled><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Export CSV</button>
+  </div></header>
+  <main class="wrap">
+    <nav id="switch" aria-label="Workspace"><button aria-controls="live" aria-pressed="true">Live lab</button><button aria-controls="saved" aria-pressed="false">Saved benchmarks</button><button id="cnnTab" aria-controls="cnn" aria-pressed="false" hidden>Pretrained models</button></nav>
+    <div id="cnn" hidden>
+      <section class="intro">
+        <div><small class="eyebrow">Python benchmark / Imagenette</small>
+          <h1>Pretrained image classifiers</h1>
+          <p>Saved PyTorch measurements on ten image classes. Each model chooses from 1,000 labels.</p>
+        </div>
+        <label>Network<select id="cnnModel"></select></label>
+      </section>
+      <section class="card">
+        <h2 id="cnnTitle"></h2><p id="cnnNote"></p>
+        <div class="scroll"><table><thead><tr><th>Method</th><th>Stored size (MB)</th><th>Ratio</th><th>Correct</th><th>Accuracy</th><th>Encode ms</th><th>Decode ms</th><th>Verification</th></tr></thead><tbody id="cnnRows"></tbody></table></div>
+      </section>
+      <footer>These figures cover model parameters only. A lossy payload can be recovered exactly by gzip even when its values differ from FP32. The sample is small and does not estimate full ImageNet performance.</footer>
+    </div>
+    <div id="live">
+      <section class="intro">
+        <div><small class="eyebrow">Applied Physics &nbsp; / &nbsp; Handwritten digits</small>
+          <h1>Model compression lab</h1>
+          <p>Compress a trained network and test the restored weights on your own digit.</p>
+        </div>
+        <div class="controls">
+          <label>Network<select id="network"></select></label>
+          <label>Method<select id="codec"></select></label>
+          <button id="run" disabled>▶ &nbsp;Run compression</button>
+        </div>
+      </section>
+      <div id="status" role="status">Loading local weights… If this persists, check that live-data.js and live-engine.js are present.</div>
+      <div class="grid">
+        <section class="card benchmark">
+          <div class="row"><h2>Compression results</h2><span id="verified"></span></div>
+          <p id="description"></p>
+          <div id="figures"></div>
+          <div id="bars"></div>
+          <p id="times"></p>
+          <div class="actions">
+            <button id="stored" disabled>↓ Stored file</button>
+            <button id="restored" disabled>↓ Restored FP32</button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="row"><h2>Try a digit</h2><button id="example">Next example →</button></div>
+          <p>Draw a single digit from 0 to 9 or upload an image with a plain background.</p>
+          <div class="drawing">
+            <canvas id="pad" aria-label="Draw a digit here or use the upload or example buttons" width="256" height="256"></canvas>
+            <div><canvas id="input" aria-label="Processed 8 by 8 digit" width="8" height="8"></canvas><small>8 × 8 input</small></div>
+          </div>
+          <div class="actions">
+            <button id="clear">Clear</button>
+            <button id="upload">Upload image</button>
+            <input type="file" hidden id="image" accept="image/png,image/jpeg,image/webp">
+          </div>
+          <p id="source" role="status"></p>
+          <div id="answers" aria-live="polite"></div>
+        </section>
+      </div>
+      <footer>Everything runs locally. Images stay on your device. Accuracy uses the full held-out test split. A custom drawing may differ from the training data. Single-run timings vary with browser precision and system load.</footer>
+    </div>
+    <div id="saved" hidden>
+    <p id="error" role="alert">No results loaded. Check that results/data.js is present alongside the dashboard.</p>
+    <div id="lab" hidden>
+      <section class="intro">
+        <div><small class="eyebrow">Experiment 01 &nbsp; / &nbsp; Handwritten digits</small>
+        <h1>Model compression lab</h1>
+        <p>How much smaller can a neural network get before it makes more mistakes?</p></div>
+        <div class="controls">
+          <label>Network<select id="model"></select></label>
+          <label>Method<select id="method"></select></label>
+        </div>
+      </section>
+      <div id="meta"></div>
+      <section id="stats" aria-live="polite"></section>
+      <div class="grid">
+        <section class="card">
+          <div class="row"><h2>Method comparison</h2><div id="tabs"><button aria-pressed="true">Size</button><button aria-pressed="false">Accuracy</button></div></div>
+          <p id="hint"></p>
+          <div id="chart"></div>
+        </section>
+        <section class="card preview">
+          <div class="row"><h2>Prediction check</h2><span id="count"></span></div>
+          <p>Saved predictions on held-out digits</p>
+          <div class="stage"><button id="prev" aria-label="Previous sample">←</button><canvas id="digit" width="8" height="8"></canvas><button id="next" aria-label="Next sample">→</button></div>
+          <div id="pred" aria-live="polite"></div>
+          <div id="note"></div>
+        </section>
+      </div>
+      <section class="card table-card">
+        <h2>Benchmark results</h2>
+        <p>All methods use the same test split. Select a row to explore its predictions.</p>
+        <div class="scroll"><table><thead><tr><th>Method</th><th>Bytes</th><th>Ratio</th><th>Accuracy</th><th>Encode (ms)</th><th>Decode (ms)</th><th>Exact recovery</th></tr></thead><tbody id="table"></tbody></table></div>
+      </section>
+      <footer>Compression ratio = original bytes ÷ stored bytes. Accuracy change is measured in percentage points (pp). Timings are machine-specific. This offline viewer uses saved experimental results.</footer>
+    </div>
+    </div>
+  </main>
+  <script src="results/data.js"></script>
+  <script src="app.js"></script>
+  <script src="live-data.js"></script>
+  <script src="live-engine.js"></script>
+  <script src="results/pretrained.js"></script>
+  <script src="live-ui.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 How much storage can a digit classifier save before it makes more mistakes?
 
-**Open [index.html](index.html) in a recent Edge or Chrome browser.** No internet, installation or server is needed. If using the ZIP, extract the entire folder first. The generated NeuroCompress.html is a portable single-file copy you can take to another computer.
+**Open [index.html](index.html) in a recent Edge or Chrome browser.** No internet, installation or server is needed. If using the ZIP, extract the entire folder first. For WhatsApp, send NeuroCompress.html or index.html as a document. Both contain all styles, scripts, weights and test data. Download the file and open it in Chrome or Edge. Edit scripts/dashboard.template and rebuild with `node scripts/standalone.js` to update both copies.
 
 1. In **Live lab**, select MLP-16 and Gzip. Press **Run compression**. The browser encodes the parameters, decodes them, checks every byte and classifies all 360 test images. Download the stored bytes and reconstructed FP32 parameters separately.
 2. Choose INT8 and rerun. Compare file size, accuracy and exact recovery. Draw one large digit, choose a test example or upload a high-contrast image of one digit. Processing stays in the browser.
