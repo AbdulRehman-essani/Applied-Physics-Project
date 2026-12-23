@@ -41,6 +41,21 @@ For exact recovery with quick encoding, Zstandard performed well in this run. Fo
 
 One split and two small networks cannot establish performance on other tasks. A single test example changes accuracy by 0.278 percentage points. Sizes cover parameters and the INT8 scale only. Architecture, runtime and the dataset are excluded. The experiment measures storage precision and does not establish faster integer inference or lower energy use.
 
+## Follow-up experiment on pretrained networks
+
+We ran two pretrained ImageNet classifiers in Python on 50 Imagenette validation images, five per class. Each prediction competes across all 1,000 ImageNet labels. The [sample list](pretrained/samples.txt), [full measurements](pretrained/metrics.csv) and [Python method](pretrained/README.md) document this separate experiment.
+
+| Network | Parameters | FP32 correct | FP16 | INT8 global | INT8 per tensor | ZipNN bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| MobileNetV2 | 3,504,872 | 35/50 | 36/50 | 0/50 | 32/50 | 12,011,857 |
+| ResNet-18 | 11,689,512 | 32/50 | 32/50 | 32/50 | 33/50 | 39,566,487 |
+
+MobileNetV2 uses lightweight convolution blocks with inverted residual connections. ResNet-18 uses shortcuts that add a block's input to its learned transformation. Both models use pretrained weights and fixed batch-normalization buffers. Measured bytes count learned parameters and any scales. They exclude those fixed buffers.
+
+One global INT8 scale caused a severe accuracy loss for MobileNetV2. A large parameter sets the rounding step for the entire network, which can round many small values to zero. We tested an alternative after observing this result. Using a separate scale for each parameter tensor added just 628 bytes to MobileNetV2 and recovered 32 correct predictions. This follow-up used the same 50 images, so it is exploratory. Even one image changes accuracy by two percentage points.
+
+Gzip, LZ4, Zstandard and ZipNN all restored each network's original parameter bytes. ZipNN produced the smallest exact payloads in these trials. For MobileNetV2 with a baseline-accuracy requirement, FP16 plus gzip used 6,513,133 bytes. For ResNet-18, global INT8 plus gzip used 3,740,646 bytes while matching the baseline correct count. These recommendations depend on the small sample, codec settings and the chosen networks.
+
 ## Sources and assistance
 
 See the [dataset citation](data/SOURCE.md), [benchmark implementation](scripts/benchmark.js) and [independent notebook checks](experiments.ipynb). Background reading includes Han et al., *Deep Compression* (2016), and Jacob et al., *Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference* (2018).

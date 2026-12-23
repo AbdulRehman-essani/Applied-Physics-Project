@@ -21,7 +21,11 @@ The scikit-learn digits dataset contains 1,797 grayscale handwritten digits, wit
 
 ## How were they trained and measured?
 
-We used seed 42 and trained for 35 passes through the training data using stochastic gradient descent with softmax cross-entropy. Each timing reports the median of 11 runs after one warm-up. Pruning ranks weights globally by absolute magnitude and excludes biases.
+We used seed 42 and trained for 35 passes through the training data using stochastic gradient descent with softmax cross-entropy. Saved benchmark timings report the median of 11 runs after one warm-up. Browser timings come from the live experiment. Pruning ranks weights globally by absolute magnitude and excludes biases.
+
+## What happens when I press Run Compression?
+
+The browser takes the trained parameters, encodes them, decodes the resulting bytes, compares them with the original and reruns classification on the held-out images. Model training has already finished. An uploaded digit is a separate example and never changes the test score. Drawings and photos can differ from the training distribution, so a prediction can be wrong.
 
 ## What is the main result?
 
@@ -52,6 +56,12 @@ No. They can get different images wrong and still have the same number of correc
 ## Does a smaller file make inference faster?
 
 Only a separate inference benchmark could show that. Our timers measure encoding and decoding. Weight storage precision and arithmetic during inference are separate choices. Tiny files also make timing sensitive to background activity.
+
+## What about the two pretrained networks?
+
+Open **Pretrained models** for separate Python measurements. MobileNetV2 uses efficient depthwise convolutions and inverted residual blocks. It has 3,504,872 parameters. ResNet-18 uses shortcut connections and has 11,689,512 parameters. Each predicts one of 1,000 image categories. We used five examples from each of ten Imagenette validation classes, so one image changes the score by two percentage points.
+
+MobileNetV2 got 35/50 in FP32, 0/50 with one INT8 scale and 32/50 with a separate scale for each parameter tensor. A large weight can make a global rounding step too coarse for small weights. ResNet-18 got 32/50, 32/50 and 33/50 respectively. ZipNN made the smallest byte-exact files of the four lossless codecs tested on these networks. These sample scores cannot be compared directly with the handwritten-digit task.
 
 ## What would you improve with more time?
 

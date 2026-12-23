@@ -10,9 +10,9 @@ Open `presentation/index.html` in a browser and press F11 for full screen. Use t
 | 1:40 | 4 | Explain the 4× example. Distinguish encoding time from time to classify an image. |
 | 2:05 | 5 | Compare FP32 and INT8. Contrast 70% pruning alone with pruning followed by gzip. Ask why the bars differ even when both models contain the same zeros. |
 | 2:55 | 6 | Read the measured winner for each model. Explain that equal test accuracy does not prove identical predictions or identical weights. |
-| 3:30 | 7 | Click **Open the offline comparison lab**. Choose one model and show INT8, pruning and a digit prediction. Compare one example with aggregate accuracy. |
+| 3:30 | 7 | Open the lab. Choose MLP-16 and Gzip, run compression and show exact recovery. Switch to INT8 and run again. Point out that the weights changed while the number correct stayed at 353 of 360. Draw a large digit and compare the two predictions. |
 | 4:40 | Close | “If every bit matters, choose a verified lossless method. If storage matters more, set an accuracy threshold and choose the smallest version that passes it.” |
 
-If the teacher asks about reproducibility, explain that the dashboard displays saved runs. Show `scripts/benchmark.js` and the measured data in `results/data.js`. Avoid rerunning the benchmark during the talk because fresh timings can differ. Prepare a backup by opening the deck and printing to PDF in landscape with background graphics enabled.
+The live lab encodes and decodes trained weights in the browser and evaluates the restored values on 360 images. The comparison table and slides show saved measurements from `scripts/benchmark.js`. Browser timings and compressed sizes can differ from Node.js. Use the provided PDF as a backup.
 
 Before presenting, check the team names, review the measurements and describe the assistance received accurately.

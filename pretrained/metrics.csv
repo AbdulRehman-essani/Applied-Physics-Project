@@ -1,0 +1,35 @@
+model,method,bytes,ratio,correct,n,accuracy_pct,encode_ms,decode_ms,verification
+MobileNetV2,FP32,14019488,1.0,35,50,70.0,,,
+MobileNetV2,gzip,13063697,1.0732,35,50,70.0,938.421,116.381,FP32 exact
+MobileNetV2,Zstandard,13014864,1.0772,35,50,70.0,65.99,33.502,FP32 exact
+MobileNetV2,LZ4,14020363,0.9999,35,50,70.0,18.032,13.641,FP32 exact
+MobileNetV2,FP16,7009744,2.0,36,50,72.0,23.839,16.649,
+MobileNetV2,FP16 + gzip,6513133,2.1525,36,50,72.0,434.455,81.502,lossy payload exact
+MobileNetV2,INT8,3504876,4.0,0,50,0.0,49.394,15.555,
+MobileNetV2,INT8 + gzip,846929,16.5533,0,50,0.0,233.662,35.397,lossy payload exact
+MobileNetV2,Prune 30%,14019488,1.0,28,50,56.0,90.611,7.581,
+MobileNetV2,Prune 30% + gzip,10125544,1.3846,28,50,56.0,1152.469,116.094,lossy payload exact
+MobileNetV2,Prune 50%,14019488,1.0,12,50,24.0,78.402,5.655,
+MobileNetV2,Prune 50% + gzip,7740601,1.8112,12,50,24.0,956.253,134.002,lossy payload exact
+MobileNetV2,Prune 70%,14019488,1.0,0,50,0.0,127.445,9.217,
+MobileNetV2,Prune 70% + gzip,5093875,2.7522,0,50,0.0,660.985,80.098,lossy payload exact
+MobileNetV2,ZipNN,12011857,1.1671,35,50,70.0,206.466,58.616,FP32 exact
+MobileNetV2,INT8 per tensor,3505504,3.9993,32,50,64.0,57.775,46.149,
+MobileNetV2,INT8 per tensor + gzip,2693264,5.2054,32,50,64.0,284.915,83.657,lossy payload exact
+ResNet18,FP32,46758048,1.0,32,50,64.0,,,
+ResNet18,gzip,43534562,1.074,32,50,64.0,3459.117,416.345,FP32 exact
+ResNet18,Zstandard,43366531,1.0782,32,50,64.0,259.121,119.446,FP32 exact
+ResNet18,LZ4,46760923,0.9999,32,50,64.0,68.221,56.973,FP32 exact
+ResNet18,FP16,23379024,2.0,32,50,64.0,100.127,62.594,
+ResNet18,FP16 + gzip,21658503,2.1589,32,50,64.0,1908.034,329.8,lossy payload exact
+ResNet18,INT8,11689516,4.0,32,50,64.0,181.706,70.493,
+ResNet18,INT8 + gzip,3740646,12.5,32,50,64.0,1086.953,161.549,lossy payload exact
+ResNet18,Prune 30%,46758048,1.0,32,50,64.0,649.749,38.158,
+ResNet18,Prune 30% + gzip,33266768,1.4055,32,50,64.0,3789.362,422.424,lossy payload exact
+ResNet18,Prune 50%,46758048,1.0,32,50,64.0,239.675,21.395,
+ResNet18,Prune 50% + gzip,25107731,1.8623,32,50,64.0,4133.464,492.632,lossy payload exact
+ResNet18,Prune 70%,46758048,1.0,20,50,40.0,514.739,44.118,
+ResNet18,Prune 70% + gzip,16057619,2.9119,20,50,40.0,2490.124,443.269,lossy payload exact
+ResNet18,ZipNN,39566487,1.1818,32,50,64.0,328.137,118.059,FP32 exact
+ResNet18,INT8 per tensor,11689760,3.9999,33,50,66.0,146.263,69.93,
+ResNet18,INT8 per tensor + gzip,7680478,6.0879,33,50,66.0,886.88,179.773,lossy payload exact

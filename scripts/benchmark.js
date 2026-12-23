@@ -120,3 +120,4 @@ function experiment(h) {
 }
 const models=[16,64].map(experiment);
 fs.writeFileSync('results/data.js','window.LAB = '+JSON.stringify({models})+';\n');
+require('./build-live.js');
